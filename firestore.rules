@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isMasterAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'miki.inf.93@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isApprovedUser() {
+      return isSignedIn() && (
+        isMasterAdmin() ||
+        (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'approved'
+        )
+      );
+    }
+
+    match /users/{userId} {
+      allow read: if isMasterAdmin() || (isSignedIn() && request.auth.uid == userId);
+
+      allow create: if isSignedIn()
+        && request.auth.uid == userId
+        && (
+          isMasterAdmin() ||
+          (request.resource.data.status == 'pending' && request.resource.data.role == 'member')
+        );
+
+      allow update: if isMasterAdmin() || (
+        isSignedIn()
+        && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'photoURL', 'lastLoginAt'])
+      );
+
+      allow delete: if isMasterAdmin();
+    }
+
+    match /players/{id} {
+      allow read: if isApprovedUser();
+      allow write: if isMasterAdmin();
+    }
+
+    match /transactions/{id} {
+      allow read: if isApprovedUser();
+      allow write: if isMasterAdmin();
+    }
+
+    match /settings/{id} {
+      allow read: if isApprovedUser();
+      allow write: if isMasterAdmin();
+    }
+  }
+}
