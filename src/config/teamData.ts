@@ -15,19 +15,6 @@ export interface DifferentialItem {
   description: string;
 }
 
-export interface BenefitItem {
-  id: string;
-  title: string;
-  description: string;
-}
-
-export interface SponsorshipTierRow {
-  feature: string;
-  titan: string;
-  oro: string;
-  plata: string;
-}
-
 export const TEAM_DATA = {
   brandName: 'TITANS FLAG FOOTBALL',
   shortName: 'TITANS',
@@ -36,9 +23,6 @@ export const TEAM_DATA = {
     'Equipo dominicano de Flag Football nacido para competir al más alto nivel, formar atletas íntegros y representar a República Dominicana en torneos nacionales e internacionales.',
   director: 'Roberto Ramirez',
   location: 'Santo Domingo · República Dominicana',
-  whatsappDisplay: '+1 (829) 928-0528',
-  whatsappUrl:
-    'https://wa.me/18299280528?text=Hola,%20me%20interesa%20informaci%C3%B3n%20sobre%20Titans%20Flag%20Football',
   instagramHandle: '@titans.002',
   instagramUrl: 'https://www.instagram.com/titans.002/',
   story:
@@ -118,7 +102,7 @@ export const TEAM_DATA = {
       number: '04',
       title: 'Marca profesional desde el primer día',
       description:
-        'Identidad visual sólida, comunicación cuidada y estándares ejecutivos para atletas y aliados.',
+        'Identidad visual sólida, comunicación cuidada y estándares ejecutivos para el equipo.',
     },
     {
       number: '05',
@@ -134,101 +118,8 @@ export const TEAM_DATA = {
     },
   ] as DifferentialItem[],
 
-  sponsorshipBenefits: [
-    {
-      id: 'visibility',
-      title: 'Visibilidad de marca',
-      description:
-        'Exposición directa en uniformes oficiales, indumentaria de entrenamiento y material de campo.',
-    },
-    {
-      id: 'digital',
-      title: 'Presencia digital',
-      description:
-        'Integración orgánica en publicaciones, resultados, convocatorias y contenido oficial en redes.',
-    },
-    {
-      id: 'association',
-      title: 'Asociación positiva',
-      description:
-        'Vincula tu marca con valores de esfuerzo, integridad, disciplina y excelencia atlética.',
-    },
-    {
-      id: 'activations',
-      title: 'Activaciones en eventos',
-      description:
-        'Espacios para experiencias de marca, exhibiciones y presencia en jornadas competitivas.',
-    },
-    {
-      id: 'community',
-      title: 'Comunidad activa y fiel',
-      description:
-        'Conexión auténtica con atletas, familias, seguidores y ecosistema deportivo en Santo Domingo.',
-    },
-    {
-      id: 'social',
-      title: 'Responsabilidad social',
-      description:
-        'Respalda el desarrollo del deporte organizado y la formación integral de talento dominicano.',
-    },
-  ] as BenefitItem[],
-
-  sponsorshipTiers: [
-    {
-      feature: 'Presencia en uniforme oficial',
-      titan: 'Posición principal frontal',
-      oro: 'Manga o lateral destacado',
-      plata: 'Mención / zona secundaria',
-    },
-    {
-      feature: 'Indumentaria de entrenamiento y viaje',
-      titan: 'Incluida (prioridad)',
-      oro: 'Incluida',
-      plata: 'Opcional según acuerdo',
-    },
-    {
-      feature: 'Banner oficial en cancha y eventos',
-      titan: 'Formato protagónico',
-      oro: 'Formato estándar',
-      plata: 'Presencia compartida',
-    },
-    {
-      feature: 'Presencia en redes sociales',
-      titan: 'Campañas dedicadas + menciones',
-      oro: 'Menciones frecuentes',
-      plata: 'Menciones de respaldo',
-    },
-    {
-      feature: 'Material digital / POP',
-      titan: 'Piezas exclusivas de marca',
-      oro: 'Integración en piezas clave',
-      plata: 'Presencia en gráficas grupales',
-    },
-    {
-      feature: 'Activaciones en eventos',
-      titan: 'Prioridad completa',
-      oro: 'Activaciones coordinadas',
-      plata: 'Participación en jornadas clave',
-    },
-    {
-      feature: 'Naming / Categoría asociada',
-      titan: 'Disponible (socio principal)',
-      oro: 'A consultar',
-      plata: 'No incluido',
-    },
-    {
-      feature: 'Reporte de visibilidad e impacto',
-      titan: 'Reporte detallado por temporada',
-      oro: 'Resumen de temporada',
-      plata: 'Resumen básico',
-    },
-  ] as SponsorshipTierRow[],
-
-  sponsorshipNote:
-    'También aceptamos patrocinios en especie (equipamiento, hidratación, uniformes, transporte o servicios médicos/fisioterapia) y diseñamos paquetes a la medida de tu empresa.',
-
   uniformDescription:
-    'Diseñado para proyectar sobriedad, autoridad y rendimiento en cada jugada. Nuestra indumentaria integra identidad nacional y zonas estratégicas listas para aliados comerciales.',
+    'Diseñado para proyectar sobriedad, autoridad y rendimiento en cada jugada, integrando nuestra identidad dominicana directamente en el campo.',
 
   uniformSpecs: [
     {

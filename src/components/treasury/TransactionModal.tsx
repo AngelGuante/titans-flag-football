@@ -8,6 +8,7 @@ import type {
 } from '../../types';
 import {
   EXPENSE_CATEGORIES,
+  getPlayerMonthlyFee,
   INCOME_CATEGORIES,
 } from '../../utils/treasury';
 import { formatCurrency, getTodayIsoDate } from '../../utils/format';
@@ -64,12 +65,17 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
       setPlayerId(editingTransaction.playerId || '');
       setDescription(editingTransaction.description || '');
     } else {
+      const firstActive = players.find((p) => p.active);
       setType('income');
       setCategory('Cuota mensual');
-      setAmount(String(monthlyFee));
+      setAmount(
+        String(
+          firstActive ? getPlayerMonthlyFee(firstActive, monthlyFee) : monthlyFee
+        )
+      );
       setDate(getTodayIsoDate());
       setTargetMonth(defaultMonth);
-      setPlayerId(players.find((p) => p.active)?.id ?? '');
+      setPlayerId(firstActive?.id ?? '');
       setDescription('');
     }
   }, [open, editingTransaction, defaultMonth, monthlyFee, players]);
@@ -83,6 +89,24 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
       : type === 'initial_balance'
         ? (['Saldo inicial'] as TransactionCategory[])
         : INCOME_CATEGORIES;
+
+  const selectedPlayer = players.find((p) => p.id === playerId);
+  const effectivePlayerFee = selectedPlayer
+    ? getPlayerMonthlyFee(selectedPlayer, monthlyFee)
+    : monthlyFee;
+  const quickPresets = Array.from(
+    new Set([500, 1000, effectivePlayerFee].filter((n) => n > 0))
+  ).sort((a, b) => a - b);
+
+  const handlePlayerChange = (nextPlayerId: string) => {
+    setPlayerId(nextPlayerId);
+    if (!editingTransaction && type === 'income' && category === 'Cuota mensual') {
+      const nextPlayer = players.find((p) => p.id === nextPlayerId);
+      if (nextPlayer) {
+        setAmount(String(getPlayerMonthlyFee(nextPlayer, monthlyFee)));
+      }
+    }
+  };
 
   const handleTypeChange = (nextType: 'income' | 'expense') => {
     setType(nextType);
@@ -227,7 +251,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                 </label>
                 <select
                   value={playerId}
-                  onChange={(e) => setPlayerId(e.target.value)}
+                  onChange={(e) => handlePlayerChange(e.target.value)}
                   className="titans-input"
                 >
                   <option value="">
@@ -273,12 +297,12 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
               />
               {type === 'income' && category === 'Cuota mensual' && (
                 <div className="mt-2 flex flex-wrap gap-1.5">
-                  {[500, 1000, monthlyFee].map((preset) => (
+                  {quickPresets.map((preset) => (
                     <button
                       key={preset}
                       type="button"
                       onClick={() => setAmount(String(preset))}
-                      className="rounded border border-[#E5E5E5] px-2 py-0.5 text-[11px] font-semibold hover:border-[#C81E2B] dark:border-[#262626]"
+                      className="rounded border border-[#262626] px-2 py-0.5 text-[11px] font-semibold hover:border-[#C81E2B]"
                     >
                       {formatCurrency(preset)}
                     </button>

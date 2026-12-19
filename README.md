@@ -78,10 +78,18 @@ firebase use
 
 3. Compila la aplicación y despliega Hosting + Reglas de Firestore:
 
+## Deploy & Updates (GitHub + Firebase)
+
+### 1. Publish changes to Firebase Hosting (after every code/image update)
+Run these two commands from the project root:
+
 ```bash
+# 1. Build the updated production files into dist/
 npm run build
-firebase deploy
-```
+
+# 2. Deploy the web app (and Firestore rules) to Firebase
+npx firebase-tools deploy --project titans-flag-football
+
 
 > **Primer ingreso del Administrador Maestro (`miki.inf.93@gmail.com`):**
 > Al entrar por primera vez a `/tesoreria` con Google, verás el botón **"Inicializar datos base"** para crear automáticamente `settings/treasury` (`RD$ 2,000`) y el saldo inicial (`RD$ 6,000` al `2026-11-30`).

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Check, Flag, Hash, Layers, Shirt } from 'lucide-react';
+import { Check, Flag, Hash, Layers, Shirt } from 'lucide-react';
 import { TEAM_DATA } from '../config/teamData';
 
 type UniformCategory = 'masculino' | 'femenino';
@@ -176,16 +176,6 @@ export const UniformShowcase: React.FC = () => {
                   </div>
                 );
               })}
-            </div>
-
-            <div className="mt-7 flex flex-wrap items-center gap-4">
-              <a
-                href="#patrocinios"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#262626] bg-[#141414] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-[#C81E2B] hover:text-[#C81E2B]"
-              >
-                <span>Ver espacios de marca en el uniforme</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </a>
             </div>
           </div>
         </div>

@@ -145,6 +145,20 @@ export function calculateGlobalSummary(transactions: Transaction[]): GlobalSumma
   };
 }
 
+export function getPlayerMonthlyFee(
+  player: Player,
+  defaultMonthlyFee: number = DEFAULT_MONTHLY_FEE
+): number {
+  if (
+    typeof player.customMonthlyFee === 'number' &&
+    Number.isFinite(player.customMonthlyFee) &&
+    player.customMonthlyFee >= 0
+  ) {
+    return player.customMonthlyFee;
+  }
+  return defaultMonthlyFee;
+}
+
 export function isPlayerDueTransaction(tx: Transaction): boolean {
   return tx.type === 'income' && (tx.category === 'Cuota mensual' || Boolean(tx.playerId));
 }
@@ -186,29 +200,39 @@ export function calculateMonthSummary(
   }
 
   const playerStatuses: PlayerMonthSummary[] = eligiblePlayers.map((player) => {
+    const expectedFee = getPlayerMonthlyFee(player, monthlyFee);
     const contributed = playerContributedMap.get(player.id) ?? 0;
-    const pending = Math.max(0, monthlyFee - contributed);
+    const pending = Math.max(0, expectedFee - contributed);
     let status: PlayerPaymentStatus = 'Pendiente';
-    if (contributed >= monthlyFee) {
+    if (contributed >= expectedFee) {
       status = 'Al día';
     } else if (contributed > 0) {
       status = 'Parcial';
     }
     return {
       player,
+      expectedFee,
       contributed,
       pending,
       status,
     };
   });
 
-  const expectedGoal = eligiblePlayers.length * monthlyFee;
+  const expectedGoal = playerStatuses.reduce(
+    (sum, item) => sum + item.expectedFee,
+    0
+  );
+  const totalPendingDues = playerStatuses.reduce(
+    (sum, item) => sum + item.pending,
+    0
+  );
   const completionPct =
     expectedGoal > 0 ? Math.round((duesCollected / expectedGoal) * 1000) / 10 : 0;
 
   return {
     monthKey,
     duesCollected,
+    totalPendingDues,
     monthIncome,
     monthExpenses,
     expectedGoal,

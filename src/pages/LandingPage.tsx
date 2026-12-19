@@ -2,24 +2,17 @@ import React from 'react';
 import {
   ArrowDown,
   Award,
-  Check,
   CheckCircle2,
   Compass,
   Crown,
   Dumbbell,
-  Eye,
   Flame,
   Globe,
   Handshake,
   Instagram,
   MapPin,
-  Megaphone,
-  MessageCircle,
   Shield,
-  Sparkles,
   Target,
-  TrendingUp,
-  Trophy,
   UserCheck,
   Users,
 } from 'lucide-react';
@@ -31,7 +24,6 @@ import { UniformShowcase } from '../components/UniformShowcase';
 
 const PILLAR_ICONS = [Flame, Shield, Crown];
 const DIFFERENTIAL_ICONS = [Dumbbell, Compass, Users, Award, Handshake, Globe];
-const BENEFIT_ICONS = [Eye, Megaphone, Trophy, Sparkles, Users, Handshake];
 
 export const LandingPage: React.FC = () => {
   return (
@@ -90,12 +82,6 @@ export const LandingPage: React.FC = () => {
               >
                 <span>Conocer más</span>
                 <ArrowDown className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href="#patrocinios"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#C81E2B]/60 bg-[#C81E2B]/10 px-5 py-2.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-[#C81E2B]"
-              >
-                <span>Patrocinar al equipo</span>
               </a>
             </div>
           </div>
@@ -289,130 +275,6 @@ export const LandingPage: React.FC = () => {
         {/* 4. UNIFORME OFICIAL TITANS */}
         <UniformShowcase />
 
-        {/* 5. PATROCINADORES (BENEFICIOS Y TABLA COMPARATIVA) */}
-        <section
-          id="patrocinios"
-          className="border-b border-[#262626] py-16 sm:py-24"
-        >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C81E2B]">
-                Alianzas Estratégicas
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Patrocina a Titans Flag Football
-              </h2>
-              <p className="mt-3 text-base text-[#D4D4D4]">
-                Acompaña el crecimiento de una franquicia deportiva estructurada desde el día uno en República Dominicana.
-              </p>
-            </div>
-
-            {/* 6 tarjetas de beneficios con ícono de fondo */}
-            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {TEAM_DATA.sponsorshipBenefits.map((benefit, index) => {
-                const Icon = BENEFIT_ICONS[index] ?? TrendingUp;
-                return (
-                  <div
-                    key={benefit.id}
-                    className="group relative overflow-hidden rounded-xl border border-[#262626] bg-[#141414] p-6 transition-colors hover:border-[#C81E2B]/50"
-                  >
-                    <Icon
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -bottom-4 -right-4 h-24 w-24 text-white opacity-[0.03] transition-opacity group-hover:text-[#C81E2B] group-hover:opacity-[0.08]"
-                    />
-                    <div className="relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#262626] bg-[#1B1B1B] text-[#C81E2B]">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="relative mt-4 text-base font-bold text-white">
-                      {benefit.title}
-                    </h3>
-                    <p className="relative mt-2 text-sm leading-relaxed text-[#A3A3A3]">
-                      {benefit.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Tabla comparativa Titán / Oro / Plata (sin montos en RD$) */}
-            <div className="mt-14">
-              <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-                <div>
-                  <h3 className="text-xl font-extrabold tracking-tight">
-                    Niveles de Patrocinio
-                  </h3>
-                  <p className="mt-1 text-sm text-[#A3A3A3]">
-                    Comparativa oficial de beneficios por categoría.
-                  </p>
-                </div>
-              </div>
-
-              <div className="titans-card overflow-hidden">
-                <div className="overflow-x-auto">
-                  <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-                    <thead>
-                      <tr className="border-b border-[#262626] bg-[#171717]">
-                        <th className="px-5 py-4 font-bold text-white">
-                          Beneficio / Alcance
-                        </th>
-                        <th className="px-5 py-4 font-extrabold uppercase tracking-wider text-[#C81E2B]">
-                          Titán
-                        </th>
-                        <th className="px-5 py-4 font-bold uppercase tracking-wider text-white">
-                          Oro
-                        </th>
-                        <th className="px-5 py-4 font-bold uppercase tracking-wider text-[#A3A3A3]">
-                          Plata
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#262626]">
-                      {TEAM_DATA.sponsorshipTiers.map((row) => (
-                        <tr
-                          key={row.feature}
-                          className="transition-colors hover:bg-[#171717]/60"
-                        >
-                          <td className="px-5 py-3.5 font-semibold text-white">
-                            {row.feature}
-                          </td>
-                          <td className="px-5 py-3.5 font-medium text-[#D4D4D4]">
-                            <span className="inline-flex items-center gap-1.5">
-                              <Check className="h-3.5 w-3.5 shrink-0 text-[#C81E2B]" />
-                              {row.titan}
-                            </span>
-                          </td>
-                          <td className="px-5 py-3.5 text-[#D4D4D4]">
-                            {row.oro}
-                          </td>
-                          <td className="px-5 py-3.5 text-[#A3A3A3]">
-                            {row.plata}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-xl border border-[#262626] bg-[#141414] p-5 sm:flex-row sm:items-center">
-                <p className="text-sm leading-relaxed text-[#D4D4D4]">
-                  <strong className="text-white">Nota:</strong>{' '}
-                  {TEAM_DATA.sponsorshipNote}
-                </p>
-                <a
-                  href={TEAM_DATA.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#C81E2B] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#A81824]"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Solicitar dossier / contacto</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* 5. CONTACTO */}
         <section id="contacto" className="py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -424,11 +286,11 @@ export const LandingPage: React.FC = () => {
                 Conecta con Titans Flag Football
               </h2>
               <p className="mt-3 text-sm text-[#D4D4D4] sm:text-base">
-                Para pruebas deportivas, alianzas comerciales o información general del proyecto.
+                Para pruebas deportivas, incorporaciones o información general del proyecto.
               </p>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="rounded-xl border border-[#262626] bg-[#141414] p-5">
                 <UserCheck className="h-5 w-5 text-[#C81E2B]" />
                 <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#A3A3A3]">
@@ -436,19 +298,6 @@ export const LandingPage: React.FC = () => {
                 </p>
                 <p className="mt-1 font-bold">{TEAM_DATA.director}</p>
               </div>
-
-              <a
-                href={TEAM_DATA.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block rounded-xl border border-[#262626] bg-[#141414] p-5 transition-colors hover:border-[#C81E2B]"
-              >
-                <MessageCircle className="h-5 w-5 text-[#C81E2B]" />
-                <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#A3A3A3]">
-                  Teléfono / WhatsApp
-                </p>
-                <p className="mt-1 font-bold">{TEAM_DATA.whatsappDisplay}</p>
-              </a>
 
               <a
                 href={TEAM_DATA.instagramUrl}

@@ -4,7 +4,8 @@ import { getMonthCutoffDay } from './treasury';
 
 export function buildPendingWhatsAppMessage(
   monthSummary: MonthSummary,
-  originUrl: string
+  originUrl: string,
+  globalBalance?: number
 ): string {
   const monthLabel = formatMonthLabel(monthSummary.monthKey);
   const cutoffDay = getMonthCutoffDay(monthSummary.monthKey);
@@ -17,16 +18,30 @@ export function buildPendingWhatsAppMessage(
     '',
   ];
 
+  if (typeof globalBalance === 'number') {
+    lines.push(`*Total actual en caja:* ${formatCurrency(globalBalance)}`);
+  }
+
   if (monthSummary.eligiblePlayersCount === 0) {
     lines.push('Aún no hay jugadores activos registrados en el roster para este mes.');
-  } else if (pendingPlayers.length === 0) {
-    lines.push(
-      '¡Excelente trabajo equipo! Todos los jugadores activos están al día (100% de cumplimiento en este mes).'
-    );
   } else {
-    lines.push('Jugadores con saldo pendiente este mes:');
-    for (const item of pendingPlayers) {
-      lines.push(`- ${item.player.fullName}: debe ${formatCurrency(item.pending)}`);
+    lines.push(
+      `Pagado del mes: ${formatCurrency(monthSummary.duesCollected)} / ${formatCurrency(monthSummary.expectedGoal)} (${monthSummary.completionPct.toFixed(0)}%)`
+    );
+    lines.push(
+      `Pendiente por cobrar del mes: ${formatCurrency(monthSummary.totalPendingDues)}`
+    );
+    lines.push('');
+
+    if (pendingPlayers.length === 0) {
+      lines.push(
+        '¡Excelente trabajo equipo! Todos los jugadores activos están al día (100% de cumplimiento en este mes).'
+      );
+    } else {
+      lines.push('Jugadores con saldo pendiente este mes:');
+      for (const item of pendingPlayers) {
+        lines.push(`- ${item.player.fullName}: debe ${formatCurrency(item.pending)}`);
+      }
     }
   }
 

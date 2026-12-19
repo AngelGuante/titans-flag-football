@@ -8,7 +8,6 @@ const NAV_LINKS = [
   { href: '#nosotros', label: 'Nosotros' },
   { href: '#diferencial', label: 'Diferencial' },
   { href: '#uniforme', label: 'Uniforme' },
-  { href: '#patrocinios', label: 'Patrocinios' },
   { href: '#contacto', label: 'Contacto' },
 ];
 

@@ -162,6 +162,28 @@ describe('Cálculos de tesorería y pagos parciales', () => {
     expect(carlos?.contributed).toBe(1000);
     expect(carlos?.pending).toBe(1000);
     expect(carlos?.status).toBe('Parcial');
+    expect(decSummary.totalPendingDues).toBe(1000);
+  });
+
+  it('respeta cuotas mensuales personalizadas por jugador en meta, pendiente y estado', () => {
+    const playersWithCustom: Player[] = samplePlayers.map((p) =>
+      p.id === 'p2' ? { ...p, customMonthlyFee: 1000 } : p
+    );
+    const decSummary = calculateMonthSummary(
+      '2026-12',
+      playersWithCustom,
+      sampleTransactions,
+      2000
+    );
+
+    const carlos = decSummary.playerStatuses.find((s) => s.player.id === 'p2');
+    expect(carlos?.expectedFee).toBe(1000);
+    expect(carlos?.pending).toBe(0);
+    expect(carlos?.status).toBe('Al día');
+    expect(decSummary.expectedGoal).toBe(3000);
+    expect(decSummary.duesCollected).toBe(3000);
+    expect(decSummary.totalPendingDues).toBe(0);
+    expect(decSummary.completionPct).toBe(100);
   });
 
   it('construye la serie histórica desde noviembre 2026 con balance acumulado', () => {
@@ -196,10 +218,17 @@ describe('Generación de recordatorio por WhatsApp', () => {
       sampleTransactions,
       2000
     );
-    const msg = buildPendingWhatsAppMessage(decSummary, 'https://titans.web.app');
+    const msg = buildPendingWhatsAppMessage(
+      decSummary,
+      'https://titans.web.app',
+      7800
+    );
 
     expect(msg).toContain('Titans Flag Football — Recordatorio de Aportes (Diciembre 2026)');
     expect(msg).toContain('día 30');
+    expect(msg).toContain('*Total actual en caja:* RD$ 7,800');
+    expect(msg).toContain('Pagado del mes: RD$ 3,000 / RD$ 4,000 (75%)');
+    expect(msg).toContain('Pendiente por cobrar del mes: RD$ 1,000');
     expect(msg).toContain('- Carlos Díaz: debe RD$ 1,000');
     expect(msg).not.toContain('Juan Pérez');
     expect(msg).toContain('https://titans.web.app/tesoreria');

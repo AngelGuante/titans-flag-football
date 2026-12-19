@@ -17,6 +17,7 @@ import {
   addDoc,
   collection,
   deleteDoc,
+  deleteField,
   doc,
   onSnapshot,
   serverTimestamp,
@@ -58,7 +59,10 @@ import {
   TransactionModal,
   type TransactionFormValues,
 } from '../components/treasury/TransactionModal';
-import { RosterManagerModal } from '../components/treasury/RosterManagerModal';
+import {
+  RosterManagerModal,
+  type PlayerFormData,
+} from '../components/treasury/RosterManagerModal';
 import { UsersApprovalPanel } from '../components/treasury/UsersApprovalPanel';
 import { WhatsAppShareModal } from '../components/treasury/WhatsAppShareModal';
 
@@ -388,24 +392,34 @@ export const TreasuryPage: React.FC = () => {
   };
 
   const handleSavePlayer = async (
-    data: {
-      fullName: string;
-      positionOrNumber?: string;
-      phone?: string;
-      active: boolean;
-      startMonth: string;
-    },
+    data: PlayerFormData,
     editingId?: string
   ) => {
     if (!db || !isAdmin) return;
     const payload: Record<string, unknown> = {
       fullName: data.fullName,
+      country: data.country || 'DO',
       active: data.active,
       startMonth: data.startMonth,
       updatedAt: serverTimestamp(),
     };
-    if (data.positionOrNumber) payload.positionOrNumber = data.positionOrNumber;
-    if (data.phone) payload.phone = data.phone;
+    if (data.positionOrNumber) {
+      payload.positionOrNumber = data.positionOrNumber;
+    } else if (editingId) {
+      payload.positionOrNumber = deleteField();
+    }
+
+    if (data.phone) {
+      payload.phone = data.phone;
+    } else if (editingId) {
+      payload.phone = deleteField();
+    }
+
+    if (data.customMonthlyFee !== null) {
+      payload.customMonthlyFee = data.customMonthlyFee;
+    } else if (editingId) {
+      payload.customMonthlyFee = deleteField();
+    }
 
     if (editingId) {
       await updateDoc(doc(db, 'players', editingId), payload);
@@ -716,8 +730,7 @@ export const TreasuryPage: React.FC = () => {
             <TreasuryCharts data={monthlySeries} />
 
             <PlayersStatusTable
-              monthKey={selectedMonth}
-              playerStatuses={monthSummary.playerStatuses}
+              monthSummary={monthSummary}
               transactions={transactions}
               monthlyFee={settings.monthlyFee}
             />
@@ -773,6 +786,7 @@ export const TreasuryPage: React.FC = () => {
 
       <WhatsAppShareModal
         open={whatsAppModalOpen}
+        globalBalance={globalSummary.globalBalance}
         monthSummary={monthSummary}
         onClose={() => setWhatsAppModalOpen(false)}
       />

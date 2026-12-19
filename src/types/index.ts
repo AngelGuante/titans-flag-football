@@ -17,6 +17,8 @@ export interface Player {
   fullName: string;
   positionOrNumber?: string;
   phone?: string;
+  country?: string; // Código ISO: DO, US, PR, etc.
+  customMonthlyFee?: number; // Cuota mensual específica si difiere de settings.monthlyFee
   active: boolean;
   startMonth: string; // YYYY-MM
   createdAt?: unknown;
@@ -62,6 +64,7 @@ export type PlayerPaymentStatus = 'Al día' | 'Parcial' | 'Pendiente';
 
 export interface PlayerMonthSummary {
   player: Player;
+  expectedFee: number;
   contributed: number;
   pending: number;
   status: PlayerPaymentStatus;
@@ -70,6 +73,7 @@ export interface PlayerMonthSummary {
 export interface MonthSummary {
   monthKey: string;
   duesCollected: number;
+  totalPendingDues: number;
   monthIncome: number;
   monthExpenses: number;
   expectedGoal: number;
